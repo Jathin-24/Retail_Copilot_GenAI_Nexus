@@ -1,0 +1,72 @@
+3. Retail - Sales and Inventory Copilot (TRACK_ID=PS03)
+A store manager's data is rich; their decisions are rushed. What needs attention today is buried across sales
+reports and stock sheets.
+Build a copilot for a store manager running a small retail operation - a few stores, a catalogue of products,
+daily sales and stock data that your system loads and works over. The manager asks questions in plain
+language - what is running out, what is overstocked, how did a product do this month - and the copilot
+answers with the actual numbers behind every answer, never a claim without the figures. It flags what needs
+attention today: likely stock-outs before they happen, stock that is not moving, and sales spikes or drops
+worth a look - and recommends an action for each, showing the data and assumptions behind the
+recommendation. When the data cannot answer a question, it says so rather than guessing.
+
+
+2. Evaluation criteria
+• A working application - python app.py starts and the app comes up on port 8000 within the timeout.
+• Real commit history - Commit history shows real progression across the 24 hours - not one giant dump
+at the end
+• Sound engineering - clean, modular code with a clear separation between LLM reasoning and
+deterministic logic, sensible data handling, and graceful behaviour when a model call or input fails.
+• A working solution to the stated problem - the application runs, does what the problem statement
+asks end to end, and handles the incomplete, ambiguous and edge cases the statement calls out rather
+than only the happy path.
+• A well-grounded GenAI implementation - the AI capability grounds its answers in the system's own
+data and documents, with evidence or citations for what it recommends, structured and usable outputs,
+and the discipline to escalate or refuse rather than invent when the information is not there.
+• Problem understanding and judgement - the solution reflects a real reading of the problem, and the
+design choices - what to automate, what to leave to a human, what to leave out - show considered
+trade-offs.
+3. What you build and submit
+The backend must be Python. Frontend, libraries, frameworks and GenAI tooling are your choice - we
+evaluate what the system does and how it is engineered.
+What you must ship: a working application a judge can run and interact with, in a GitHub repository, with a
+2-3 minute demo video showing the system handling a normal case and a difficult one.
+Submission rules
+One command to run. From the repository root: pip install -r requirements.txt, then python app.py starts your
+entire application - backend and frontend together - serving at http://localhost:8000. If you build a separate
+frontend (React, Vue, etc.), commit the built files and serve them from your Python app; a judge will not run a
+second command. No second terminal, no build step, no manual setup, and nothing that waits for a keypress.
+Gemini is the only external API. Use the Gemini API for both your LLM calls and your embeddings
+(gemini-embedding-001). Read the key from the GEMINI_API_KEY environment variable - we supply our
+own key when we run your app - and never commit a key to the repository. Nothing else goes over the
+network: no other providers, no hosted vector databases, no 3rd party RAG or memory services. Local
+libraries like FAISS, Chroma in local mode, numpy and sqlite are fine, so build your own retrieval pipeline.
+Your repository, in a fixed shape. app.py, requirements.txt and README.md at the root; everything else is
+your choice. The first line of your README is your track, exactly like this: TRACK_ID=PS6 - nothing else
+on that line. Commit your generated data and your built frontend files; leave out virtual environments, model
+weights and keys.
+A README a judge can follow. After the track ID line: what the project does, how to run it, what data and
+documents you generated, and the demo video link.
+Your own data and documents. No datasets or documents are provided. Each problem statement names
+the material your system works over - the rules, policies, records or articles - and you create it yourself. Using
+an LLM to generate it is expected; a small, well-made set is enough, and your AI capability is judged on how
+well it grounds in it.
+It has to run inside our limits. We run Python 3.11 on a clean machine. pip install gets 10 minutes, your app
+gets 90 seconds to start answering on port 8000, and any single request gets 60 seconds. Do your indexing
+or embedding at startup within that window - if it is slow, precompute the index and commit it. Test a fresh
+clone before you submit.
+On Devfolio you submit two things: your GitHub repository link and a 5 minute demo video of the working
+application.
+Projects that do not start this way cannot receive functional credit - so test a fresh clone of your own repository before
+submitting.
+Page 3
+
+Example submission
+A typical repository root:
+your-project/
+app.py <- python app.py starts everything, on port 8000
+requirements.txt <- all Python dependencies
+README.md <- what it does, how to run, env var names, demo video link
+src/ <- your backend modules
+frontend/dist/ <- built frontend files, if you have a separate frontend
+data/ <- the sample data and documents your system works over
+Folder names inside the repo are up to you - what is fixed is app.py and requirements.txt at the root, and the port.
